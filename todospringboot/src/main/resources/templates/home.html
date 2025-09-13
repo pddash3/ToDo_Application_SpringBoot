@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-image {
+            background-image: url('https://placehold.co/1920x1080/4F46E5/E0E7FF?text=Welcome+Home');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 bg-image">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    
+    <!-- Content Container -->
+    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl w-full max-w-lg text-center z-10 transition-transform transform hover:scale-105 duration-300">
+        
+        <!-- Header -->
+        <h2 class="text-4xl font-extrabold text-gray-800 mb-6">Welcome Home</h2>
+        
+        <!-- Forms for Navigation -->
+        <div class="space-y-4">
+            <form th:action="@{newtask}" method="get" class="w-full">
+                <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                    Create Task
+                </button>
+            </form>
+           
+            <form th:action="@{view}" method="post" class="w-full">
+                <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                    View Task
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

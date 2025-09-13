@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-image {
+            /* Using a new, car-themed placeholder image */
+            background-image: url('https://placehold.co/1920x1080/1a202c/e2e8f0?text=Race+Car');
+            background-size: cover;
+            background-position: center;
+        }
+        /* A subtle overlay to make the form content more readable */
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 bg-image">
+    <!-- Overlay for better text readability -->
+    <div class="absolute inset-0 overlay"></div>
+    
+    <!-- Registration Form Container -->
+    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl w-full max-w-lg z-10 transition-transform transform hover:scale-105 duration-300">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h2 class="text-4xl font-extrabold text-gray-800">Create Account</h2>
+            <p class="mt-2 text-lg text-gray-600">Join our community today!</p>
+        </div>
+        
+        <!-- Registration Form -->
+        <form th:action="@{saveuser}" method="post" th:object="${user}" class="space-y-6">
+            
+            <!-- UserName Field -->
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Username</label>
+                <input type="text" id="name" th:field="*{name}" required class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+
+            <!-- Password Field -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="password" th:field="*{pswd}" required class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+            
+            <!-- Email Field -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email-Id</label>
+                <input type="text" id="email" th:field="*{email}" required class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+            
+            <!-- Phone No Field -->
+            <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700">Phone No</label>
+                <input type="text" id="phone" th:field="*{phno}" required class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+            
+            <!-- Gender Field -->
+            <div>
+                <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+                <input type="text" id="gender" th:field="*{gender}" required class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+
+            <!-- Submit Button -->
+            <div>
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                    Register
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

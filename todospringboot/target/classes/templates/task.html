@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Task</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-image {
+            /* A simple, clean background image for the page */
+            background-image: url('https://placehold.co/1920x1080/4F46E5/E0E7FF?text=Create+Task');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 bg-image">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    
+    <!-- Content Container -->
+    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl w-full max-w-lg z-10 transition-transform transform hover:scale-105 duration-300">
+        
+        <!-- Header -->
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-2 text-center">Create a New Task</h1>
+        <p th:text="${msg}" class="text-center text-lg text-gray-600 mb-6"></p>
+
+        <!-- Form -->
+        <form th:action="@{tasks}" th:object="${task}" method="post" class="space-y-6">
+            <div>
+                <label for="taskname" class="block text-sm font-medium text-gray-700">Task Name:</label>
+                <input type="text" id="taskname" th:field="*{taskname}" required class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+            <div>
+                <label for="timetocompletetask" class="block text-sm font-medium text-gray-700">Time to Complete (in minutes):</label>
+                <input type="number" id="timetocompletetask" th:field="*{timetocompletetask}" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 transition duration-200">
+            </div>
+            <div>
+                <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                    Save
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
